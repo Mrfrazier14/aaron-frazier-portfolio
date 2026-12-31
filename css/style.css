@@ -779,3 +779,44 @@ code, .mono {
     grid-template-columns: 1fr;
   }
 }
+
+/* Consulting / education content */
+.rate-label {
+  display: inline-block;
+  padding: .35rem .65rem;
+  margin: 0 0 .8rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  color: var(--accent);
+  background: var(--accent-dim);
+  font: 600 .83rem var(--font-mono);
+}
+.price-note {
+  max-width: 830px;
+  margin: 2rem 0 1.4rem;
+  color: var(--text);
+  font-size: .93rem;
+}
+#services, #workshops, #explore { scroll-margin-top: 90px; }
+#services .hero-actions, #workshops .hero-actions { flex-wrap: wrap; gap: 12px; }
+#explore .card a { display: inline-block; padding-block: .35rem; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .nav-links { gap: .55rem; }
+  .nav-links a { font-size: .8rem; }
+}
+@media (max-width: 640px) {
+  #services .hero-actions .btn, #workshops .hero-actions .btn {
+    width: 100%; text-align: center;
+  }
+}
+.hero-profile { min-width: 0; display: grid; gap: 1rem; }
+.profile-portrait { margin: 0; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius); display: grid; align-items: center; gap: .9rem; grid-template-columns: 112px 1fr; padding: .75rem; }
+.profile-portrait img { width: 112px; height: 112px; object-fit: cover; border-radius: .5rem; }
+.profile-portrait figcaption { color: var(--text); font-size: .9rem; font-weight: 600; line-height: 1.4; }
+@media (max-width: 900px) {
+  .nav-links a { padding: 7px 8px; }
+}
+@media (max-width: 760px) and (min-width: 721px) {
+  .brand { font-size: .83rem; }
+  .nav-links { gap: .2rem; }
+}
