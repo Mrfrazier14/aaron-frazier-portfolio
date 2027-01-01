@@ -46,6 +46,7 @@
         <a href="#workshops" class="btn btn-primary">Learn with me</a>
         <a href="#services" class="btn btn-outline">Hire me</a>
         <a href="#engineering-lab" class="btn btn-outline">Explore interactive lab</a>
+        <a href="#ai-safety-demo" class="btn btn-outline">Run an AI safety check</a>
         <a href="skills.html" class="btn btn-outline">Engineering skills</a>
         <a href="about.html#education" class="btn btn-outline">Education &amp; credentials</a>
         <a href="partnerships.html" class="btn btn-outline">Sponsor &amp; collaborate</a>
@@ -103,6 +104,46 @@
 <ol class="lab-flow" id="lab-flow" aria-label="Example engineering workflow"><li class="lab-stage" style="--stage:0"><span class="lab-stage-code">01 · INPUT</span><strong class="lab-stage-name">Prompt & data</strong><span class="lab-arrow" aria-hidden="true">→</span></li><li class="lab-stage" style="--stage:1"><span class="lab-stage-code">02 · GUARD</span><strong class="lab-stage-name">Validate & isolate</strong><span class="lab-arrow" aria-hidden="true">→</span></li><li class="lab-stage" style="--stage:2"><span class="lab-stage-code">03 · PROCESS</span><strong class="lab-stage-name">Model / retrieval</strong><span class="lab-arrow" aria-hidden="true">→</span></li><li class="lab-stage" style="--stage:3"><span class="lab-stage-code">04 · VERIFY</span><strong class="lab-stage-name">Evaluate & abstain</strong></li></ol>
 <p class="lab-note">Illustrative engineering workflows, not live telemetry or claims of deployed production infrastructure.</p><p id="lab-announcement" class="sr-only" role="status" aria-live="polite"></p></div></div>
 <noscript><p><a href="skills.html">View all engineering disciplines</a> and <a href="projects.html">project evidence</a>.</p></noscript></div></section>
+
+<section class="section" id="ai-safety-demo" aria-labelledby="ai-safety-heading">
+  <div class="container">
+    <div class="section-intro">
+      <span class="prompt">gray fox / mini experiment</span>
+      <h2 id="ai-safety-heading">What happens before AI answers?</h2>
+      <p>Explore three fictional customer-support scenarios. Watch the same small retrieval routine check organization boundaries, look for relevant evidence and decide whether to answer or abstain.</p>
+    </div>
+    <div class="pipeline-lab">
+      <div class="pipeline-top"><span class="pipeline-brand"><span class="pipeline-dot" aria-hidden="true"></span> GRAY FOX / SAFETY SANDBOX</span><span class="pipeline-tag">CLIENT-SIDE DEMO</span></div>
+      <div class="pipeline-body">
+        <div class="pipeline-network" aria-hidden="true">
+          <svg viewBox="0 0 400 250" focusable="false"><defs><radialGradient id="pipeline-glow"><stop stop-color="#ffb37c" stop-opacity=".25"/><stop offset="1" stop-color="#ffb37c" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="125" r="106" fill="url(#pipeline-glow)"/><g class="pipeline-wires"><path d="M48 55L200 125 352 55 M48 195L200 125 352 195 M200 25V125 225"/><circle cx="200" cy="125" r="66"/><circle cx="200" cy="125" r="90"/></g><g class="pipeline-nodes"><circle cx="48" cy="55" r="8"/><circle cx="48" cy="195" r="8"/><circle cx="352" cy="55" r="8"/><circle cx="352" cy="195" r="8"/><circle cx="200" cy="25" r="8"/><circle cx="200" cy="225" r="8"/></g><rect x="169" y="94" width="62" height="62" rx="14" class="pipeline-chip"/><path d="M186 125l10 10 20-20" class="pipeline-check"/></svg>
+          <span>QUERY → SCOPE → EVIDENCE → DECISION</span>
+        </div>
+        <div class="pipeline-work">
+          <div id="pipeline-controls" hidden>
+            <p class="pipeline-label">01 / CHOOSE A SCENARIO</p>
+            <div class="pipeline-options" role="group" aria-label="Choose a fictional AI scenario">
+              <button type="button" data-pipeline="allowed" aria-pressed="true">Relevant source</button>
+              <button type="button" data-pipeline="cross" aria-pressed="false">Wrong organization</button>
+              <button type="button" data-pipeline="unknown" aria-pressed="false">No matching source</button>
+            </div>
+            <p class="pipeline-query" id="pipeline-query">“How do I reset my password?” · Organization: Alpha</p>
+            <button type="button" class="btn btn-primary pipeline-run" id="pipeline-run">Run safety check <span aria-hidden="true">→</span></button>
+          </div>
+          <ol class="pipeline-stages" aria-label="Safety check stages">
+            <li><span>01 · INPUT</span><strong id="pipeline-input">Fictional question</strong></li>
+            <li><span>02 · SCOPE</span><strong id="pipeline-scope">Organization filter</strong></li>
+            <li><span>03 · RETRIEVE</span><strong id="pipeline-retrieve">Keyword match</strong></li>
+            <li><span>04 · VERIFY</span><strong id="pipeline-verify">Answer or abstain</strong></li>
+          </ol>
+          <div class="pipeline-result" id="pipeline-result" role="status" aria-live="polite"><strong>Ready to experiment</strong><p>Use the buttons to run a synthetic retrieval example. Without scripts, explore the repository to see the practice labs.</p></div>
+          <a href="https://github.com/Mrfrazier14/divineguard-gray-fox-ai" class="pipeline-link">View Gray Fox AI project evidence ↗</a>
+        </div>
+      </div>
+      <p class="pipeline-note">An educational lexical-retrieval illustration, not live AI, production access control, or a real customer database. No model calls, API keys, data collection or external services.</p>
+    </div>
+  </div>
+</section>
 
 <section class="section">
   <div class="container">
@@ -324,5 +365,6 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/ai-safety-demo.js"></script>
 </body>
 </html>
