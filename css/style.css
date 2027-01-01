@@ -820,3 +820,34 @@ code, .mono {
   .brand { font-size: .83rem; }
   .nav-links { gap: .2rem; }
 }
+
+/* Access Granted educator and creator expansion */
+#creator, #workshops, #services { scroll-margin-top: 92px; }
+.service-subheading { margin: 2.6rem 0 1.2rem; font-size: 1.13rem; color: var(--text); }
+.offer-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.offer-card p { flex: 1; color: #b1bfcc; }
+.offer-link { margin-top: .45rem; padding-block: .4rem; font-size: .9rem; font-weight: 650; }
+.creator-feature { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.85fr); align-items: center; gap: clamp(1.2rem,4vw,3.25rem); padding: clamp(1.25rem,4vw,2.8rem); border-radius: 1.1rem; border: 1px solid #715930; background: linear-gradient(138deg,#101928,#111722 66%,#231a16); overflow:hidden; }
+.creator-prompt { color: #f1cc87; }
+.creator-feature h2 { font-size: clamp(1.75rem,3.4vw,2.75rem); line-height: 1.12; color: #fff3db; }
+.creator-lead { font-size: 1.15rem; font-weight: 700; color: #f1cc87; }
+.creator-feature-copy p:not(.creator-lead) { color: #d3dbe2; }
+.creator-art { margin: 0; min-width: 0; }
+.creator-art img { width: 100%; max-width: 440px; height: auto; margin: auto; border: 1px solid #aa7d35; border-radius: .65rem; box-shadow: 0 14px 40px rgba(0,0,0,.42); }
+.creator-art figcaption { margin-top: .65rem; font-size: .78rem; color: #c4ac83; text-align:center; }
+.creator-channels { display:flex; flex-wrap:wrap; gap: 1rem; margin-top:1rem; }
+.creator-feature .hero-actions, #creator > .container > .hero-actions, .hero .hero-actions { flex-wrap: wrap; gap:.7rem; }
+.contact-info-item a { overflow-wrap:anywhere; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+@media (max-width: 1050px) {
+  .nav-toggle { display: flex; }
+  .nav-links { position:absolute; top:100%; left:0; right:0; background:var(--bg-alt); border-bottom:1px solid var(--border); flex-direction:column; align-items:stretch; padding:10px 16px 18px; display:none; max-height:75vh; overflow:auto; }
+  .nav-links.open { display:flex; }
+  .nav-cta { margin-left:0; text-align:center; }
+}
+@media (max-width: 720px) {
+  .creator-feature {grid-template-columns:1fr; }
+  .creator-feature .hero-actions .btn, #creator > .container > .hero-actions .btn { width:100%; text-align:center; }
+  .service-subheading {margin:2rem 0 1rem;}
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .btn { transition:none; } .btn:hover { transform:none; } }
