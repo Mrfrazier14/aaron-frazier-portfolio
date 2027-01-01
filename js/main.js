@@ -44,6 +44,13 @@ document.addEventListener("DOMContentLoaded", function () {
     subjectField.value = subjects[interest];
   }
 
+  // Prefill only known partner inquiry categories. Never submit automatically.
+  var collaboration = document.getElementById("collaboration-type");
+  if (collaboration && interest && !collaboration.value) {
+    var validInterests = ["brand","educator","software","govtech","speaking","podcast-guest","podcast-sponsor","affiliate","video-editing","other"];
+    if (validInterests.includes(interest)) collaboration.value = interest;
+  }
+
   // Progressive-enhancement filters for the featured, public project cards.
   var filters = document.getElementById("project-filters");
   var grid = document.getElementById("feature-grid");
