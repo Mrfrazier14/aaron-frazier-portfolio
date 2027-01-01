@@ -129,7 +129,9 @@
             <textarea id="message" name="message" required placeholder="Tell me the goal, intended audience, timeline, preferred location/format and the budget or scope you have in mind."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <button type="submit" id="contact-submit" class="btn btn-primary btn-block" disabled>Send Message</button>
+          <p class="form-note" id="contact-form-mode" aria-live="polite">Form availability will be checked in your browser. You can also use the listed email.</p>
+          <noscript><p class="form-note"><a href="mailto:aaronfrazier14@gmail.com">Email Aaron directly.</a></p></noscript>
           <p class="form-note">Do not include passwords, access codes, payment information, or other sensitive information.</p>
         </form>
       </div>

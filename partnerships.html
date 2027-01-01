@@ -43,8 +43,10 @@
         <div class="form-row"><div class="field"><label for="timeline">Preferred timing</label><input id="timeline" name="timeline" maxlength="120" placeholder="Dates, month, or flexible"></div><div class="field"><label for="budget">Estimated budget (optional)</label><input id="budget" name="budget" maxlength="100" placeholder="Range or to be discussed"></div></div>
         <div class="field"><label for="partner-message">Project, pitch or topic *</label><textarea id="partner-message" name="message" maxlength="2500" required placeholder="Tell me about your audience, goal, deliverables and how you want to collaborate."></textarea></div>
         <div class="consent-row"><input type="checkbox" id="contact-consent" name="contact-consent" value="yes" required><label for="contact-consent">I agree to be contacted about this inquiry. *</label></div>
-        <button type="submit" class="btn btn-primary btn-block">Submit partnership interest</button>
-        <p class="form-note">Only provide information relevant to the inquiry. Do not enter credentials, ID numbers, payment data, confidential contracts or classified information. This form uses Netlify to receive your inquiry; no payment or automatic enrollment is required.</p>
+        <button type="submit" id="partner-submit" class="btn btn-primary btn-block" disabled>Submit partnership interest</button>
+        <p class="form-note" id="partner-form-mode" aria-live="polite">Form availability will be checked in your browser. You can also use the contact email listed.</p>
+        <noscript><p class="form-note"><a href="mailto:aaronfrazier14@gmail.com">Email Aaron directly about your collaboration.</a></p></noscript>
+        <p class="form-note">Only provide information relevant to the inquiry. Do not enter credentials, ID numbers, payment data, confidential contracts or classified information. When online delivery is active, inquiries are handled by Netlify. Otherwise the form opens an email draft you can send. No payment or automatic enrollment is required.</p>
       </form>
     </div>
   </div>

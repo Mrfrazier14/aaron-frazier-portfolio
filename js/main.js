@@ -51,6 +51,43 @@ document.addEventListener("DOMContentLoaded", function () {
     if (validInterests.includes(interest)) collaboration.value = interest;
   }
 
+  // Netlify removes the detection attributes from processed HTML.
+  // If the deployed form is not processed yet, let the visitor prepare a
+  // regular email draft instead of submitting to an unregistered endpoint.
+  function setupInquiry(formId, buttonId, statusId, isPartner) {
+    var form = document.getElementById(formId);
+    var submit = document.getElementById(buttonId);
+    var status = document.getElementById(statusId);
+    if (!form || !submit || !status) return;
+    var needsEmail = form.hasAttribute("data-netlify") || form.hasAttribute("netlify");
+    submit.disabled = false;
+    if (!needsEmail) {
+      status.textContent = "Submit your inquiry through the online form. No payment is required.";
+      return;
+    }
+    submit.textContent = "Prepare email inquiry";
+    status.textContent = "Online form delivery is being configured. This button opens an email draft in your own email app; please send it to complete your inquiry.";
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      var data = new FormData(form);
+      function value(name) {return String(data.get(name) || "").trim();}
+      var type = isPartner ? value("collaboration-type") : "";
+      var recipient = isPartner && ["govtech","software"].includes(type)
+        ? "aaronfrazier@dgitservices.onmicrosoft.com" : "aaronfrazier14@gmail.com";
+      var subject = isPartner ? "Access Granted collaboration inquiry: " + type : (value("subject") || "Portfolio inquiry");
+      var body = "Name: " + value("name") + "\nEmail: " + value("email") + "\n";
+      if (isPartner) {
+        body += "Organization: " + value("organization") + "\nWebsite/profile: " + value("website") + "\nCollaboration: " + type + "\nPreferred timing: " + value("timeline") + "\nEstimated budget: " + value("budget") + "\n";
+      }
+      body += "\n" + value("message");
+      window.location.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      status.textContent = "Your email draft is ready to open. Send it from your email app, or contact Aaron using the displayed email address. Nothing has been sent automatically.";
+    });
+  }
+  setupInquiry("partnership-form","partner-submit","partner-form-mode",true);
+  setupInquiry("contact-form","contact-submit","contact-form-mode",false);
+
   // Progressive-enhancement filters for the featured, public project cards.
   var filters = document.getElementById("project-filters");
   var grid = document.getElementById("feature-grid");
