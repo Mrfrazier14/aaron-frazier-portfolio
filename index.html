@@ -34,7 +34,9 @@
   </nav>
 </header>
 
-<section class="hero">
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<section class="hero hero-tech">
+  <div class="hero-tech-grid" aria-hidden="true"><svg viewBox="0 0 1400 620" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><pattern id="tech-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="currentColor" stroke-width=".75"/></pattern></defs><rect width="1400" height="620" fill="url(#tech-grid)" class="hero-grid-pattern"/><g class="circuit-bases"><path d="M0 120H180L255 195H440L515 120H710"/><path d="M730 510H904L970 445H1150L1225 370H1400"/><path d="M760 75H1000L1080 155H1240L1300 95H1400"/><path d="M0 490H140L205 425H325L410 510H550"/></g><g class="circuit-signals"><path pathLength="100" d="M0 120H180L255 195H440L515 120H710"/><path pathLength="100" d="M730 510H904L970 445H1150L1225 370H1400"/><path pathLength="100" d="M760 75H1000L1080 155H1240L1300 95H1400"/><path pathLength="100" d="M0 490H140L205 425H325L410 510H550"/></g><g class="circuit-nodes"><circle cx="180" cy="120" r="4"/><circle cx="440" cy="195" r="4"/><circle cx="904" cy="510" r="4"/><circle cx="1150" cy="445" r="4"/><circle cx="1080" cy="155" r="4"/><circle cx="205" cy="425" r="4"/></g></svg></div>
   <div class="container hero-grid">
     <div>
       <span class="hero-eyebrow">// EDUCATOR · AI ENGINEERING · FULL-STACK SWE · CREATOR</span>
@@ -43,6 +45,7 @@
       <div class="hero-actions">
         <a href="#workshops" class="btn btn-primary">Learn with me</a>
         <a href="#services" class="btn btn-outline">Hire me</a>
+        <a href="#engineering-lab" class="btn btn-outline">Explore interactive lab</a>
         <a href="skills.html" class="btn btn-outline">Engineering skills</a>
         <a href="about.html#education" class="btn btn-outline">Education &amp; credentials</a>
         <a href="partnerships.html" class="btn btn-outline">Sponsor &amp; collaborate</a>
@@ -91,6 +94,15 @@
     </div>
   </div>
 </section>
+
+<section class="section lab-section" id="engineering-lab"><div class="container">
+<div class="section-intro"><span class="prompt">access-granted / interactive lab</span><h2>Explore how I think.</h2><p>Choose an engineering discipline to see a sample workflow and the project or learning path behind it.</p></div>
+<div class="lab-console" id="engineering-console"><div class="lab-topbar"><span><span class="lab-indicator" aria-hidden="true"></span> ACCESS GRANTED // ENGINEERING LAB</span><span class="lab-badge">WORKFLOW EXPLORER</span></div>
+<div class="lab-controls" id="lab-controls" hidden role="group" aria-label="Choose engineering discipline"><button type="button" class="lab-tab" data-lab-mode="ai" aria-pressed="true" aria-controls="lab-workflow">AI Engineering</button><button type="button" class="lab-tab" data-lab-mode="fullstack" aria-pressed="false" aria-controls="lab-workflow">Full-Stack SWE</button><button type="button" class="lab-tab" data-lab-mode="security" aria-pressed="false" aria-controls="lab-workflow">Cybersecurity</button><button type="button" class="lab-tab" data-lab-mode="lead" aria-pressed="false" aria-controls="lab-workflow">Principal Engineering</button><button type="button" class="lab-tab" data-lab-mode="teach" aria-pressed="false" aria-controls="lab-workflow">Education</button></div>
+<div class="lab-content" id="lab-workflow"><div class="lab-summary"><div><span class="lab-mode-label" id="lab-mode-label">AI Engineering</span><h3 id="lab-title">Build reliable AI workflows</h3><p id="lab-description">Protect inputs, apply model or retrieval logic, then evaluate the result before delivery. Gray Fox AI showcases provider-facing and retrieval study labs; it is not a deployed intelligence system.</p></div><a class="lab-evidence" id="lab-evidence" href="https://github.com/Mrfrazier14/divineguard-gray-fox-ai">Explore Gray Fox AI code ↗</a></div>
+<ol class="lab-flow" id="lab-flow" aria-label="Example engineering workflow"><li class="lab-stage" style="--stage:0"><span class="lab-stage-code">01 · INPUT</span><strong class="lab-stage-name">Prompt & data</strong><span class="lab-arrow" aria-hidden="true">→</span></li><li class="lab-stage" style="--stage:1"><span class="lab-stage-code">02 · GUARD</span><strong class="lab-stage-name">Validate & isolate</strong><span class="lab-arrow" aria-hidden="true">→</span></li><li class="lab-stage" style="--stage:2"><span class="lab-stage-code">03 · PROCESS</span><strong class="lab-stage-name">Model / retrieval</strong><span class="lab-arrow" aria-hidden="true">→</span></li><li class="lab-stage" style="--stage:3"><span class="lab-stage-code">04 · VERIFY</span><strong class="lab-stage-name">Evaluate & abstain</strong></li></ol>
+<p class="lab-note">Illustrative engineering workflows, not live telemetry or claims of deployed production infrastructure.</p><p id="lab-announcement" class="sr-only" role="status" aria-live="polite"></p></div></div>
+<noscript><p><a href="skills.html">View all engineering disciplines</a> and <a href="projects.html">project evidence</a>.</p></noscript></div></section>
 
 <section class="section">
   <div class="container">

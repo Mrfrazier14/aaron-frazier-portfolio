@@ -955,3 +955,60 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 .career-highlights {margin-bottom:clamp(1.2rem,3vw,2rem);}
 .career-card {min-width:0;}
 @media(max-width:1390px){.nav-toggle{display:flex;}.nav-links{position:absolute;top:100%;left:0;right:0;background:var(--bg-alt);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:10px 16px 18px;display:none;max-height:75vh;overflow:auto;}.nav-links.open{display:flex;}}
+
+/* 2027 Motion system: limited-duration signals, progressive enhancement and an interactive lab. */
+.hero-tech{position:relative;isolation:isolate;overflow:hidden;}
+.hero-tech-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;color:#7b8795;opacity:.54;}
+.hero-tech-grid svg{width:100%;height:100%;display:block;}
+.hero-grid-pattern{opacity:.17;}
+.circuit-bases,.circuit-signals{fill:none;stroke-linejoin:round;}
+.circuit-bases{stroke:#8e9aa7;stroke-width:1.4;opacity:.52;}
+.circuit-signals{stroke:#cf6a2b;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:13 87;stroke-dashoffset:0;opacity:.62;}
+.circuit-nodes{fill:#d97733;opacity:.65;}
+.hero-tech .hero-grid{position:relative;}
+.hero-tech .hero-profile{animation:hero-enter .72s cubic-bezier(.2,.8,.2,1) both;}
+.hero-tech .hero-grid>div:first-child{animation:hero-enter .65s cubic-bezier(.2,.8,.2,1) both;}
+.hero-tech .circuit-signals path{animation:circuit-travel 3.2s ease-out 1 both;}
+.hero-tech .circuit-signals path:nth-child(2){animation-delay:.4s;}
+.hero-tech .circuit-signals path:nth-child(3){animation-delay:.75s;}
+.hero-tech .circuit-signals path:nth-child(4){animation-delay:1s;}
+@keyframes circuit-travel{from{stroke-dashoffset:100;opacity:0;}14%{opacity:1;}90%{opacity:.9;}to{stroke-dashoffset:0;opacity:.64;}}
+@keyframes hero-enter{from{opacity:.4;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.cursor{animation:blink 1s steps(1) 4;}
+.reading-progress{position:fixed;top:0;left:0;right:0;z-index:200;pointer-events:none;height:3px;background:#d46224;transform-origin:left center;transform:scaleX(var(--read-progress,0));}
+#engineering-lab{scroll-margin-top:92px;}
+.lab-section{background:linear-gradient(180deg,#f7f7f8,#edf0f2);}
+.lab-console{background:#24282e;border:1px solid #4d545c;border-radius:16px;color:#f6f7f8;box-shadow:0 18px 45px rgba(40,45,52,.19);overflow:hidden;}
+.lab-topbar{font:700 .76rem var(--font-mono);padding:14px clamp(14px,3vw,26px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;letter-spacing:.035em;background:#343a42;color:#f8f8f9;border-bottom:1px solid #505761;}
+.lab-topbar>span:first-child{display:flex;align-items:center;gap:8px;}
+.lab-indicator{height:9px;width:9px;flex-shrink:0;border-radius:50%;background:#ffb37c;box-shadow:0 0 14px #ff9d61;}
+.lab-badge{font-size:.7rem;color:#ffe1ca;border:1px solid #aa7d60;border-radius:999px;padding:4px 9px;}
+.lab-controls[hidden]{display:none;}
+.lab-controls{padding:16px clamp(14px,3vw,26px) 0;display:flex;flex-wrap:wrap;gap:8px;}
+.lab-tab{border:1px solid #69717b;background:#333a43;color:#f0f2f3;border-radius:8px;font:650 .82rem var(--font-body);min-height:44px;padding:9px 13px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}
+.lab-tab:hover{border-color:#ffb37c;}
+.lab-tab[aria-pressed="true"]{color:#24272d;background:#ffb37c;border-color:#ffb37c;}
+.lab-tab:focus-visible,.lab-evidence:focus-visible{outline:2px solid #ffbd90;outline-offset:3px;}
+.lab-content{padding:22px clamp(14px,3vw,26px) 18px;}
+.lab-summary{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;}
+.lab-summary>div{flex:1 1 430px;min-width:0;}
+.lab-mode-label{font:700 .73rem var(--font-mono);text-transform:uppercase;letter-spacing:.07em;color:#ffbd90;}
+.lab-summary h3{color:#f9fafb;font-size:clamp(1.25rem,3vw,1.75rem);margin:.3rem 0;}
+.lab-summary p{color:#d0d5db;margin:0;max-width:700px;}
+.lab-evidence{display:inline-block;flex:0 1 auto;font-weight:700;color:#ffbd90;border-bottom:1px solid #a87658;}
+.lab-evidence:hover{color:#ffe5d1;text-decoration:underline;}
+.lab-flow{list-style:none;margin:25px 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.lab-stage{position:relative;min-width:0;padding:14px 12px;border:1px solid #626a72;border-radius:10px;background:linear-gradient(145deg,#373e46,#2d333a);overflow:visible;}
+.lab-stage-code{color:#ffbd90;font:700 .69rem var(--font-mono);display:block;margin-bottom:8px;}
+.lab-stage-name{display:block;color:#f9fafb;font-size:.94rem;overflow-wrap:anywhere;}
+.lab-arrow{position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:#ffb37c;font:700 1.2rem var(--font-mono);}
+.lab-flow.lab-run .lab-stage{animation:lab-node .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--stage)*90ms);}
+@keyframes lab-node{from{opacity:.6;transform:translateY(6px);border-color:#ffb37c;}to{opacity:1;transform:translateY(0);border-color:#626a72;}}
+.lab-note{color:#b8c0c9;font-size:.75rem;margin:10px 0 0;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+.motion-enter{animation:section-enter .6s cubic-bezier(.2,.7,.3,1) both;}
+@keyframes section-enter{from{opacity:.78;translate:0 10px;}to{opacity:1;translate:0 0;}}
+@media(hover:hover) and (pointer:fine){.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;}.featured-project:hover,.ai-card:hover,.career-card:hover{transform:translateY(-5px);box-shadow:0 15px 38px rgba(40,45,52,.14);}}
+@media(max-width:720px){.hero-tech-grid{opacity:.32;}.lab-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.lab-stage{padding:12px 10px;}.lab-arrow{display:none;}.lab-evidence{font-size:.9rem;}}
+@media(max-width:400px){.lab-controls{gap:6px;}.lab-tab{padding:8px 10px;font-size:.76rem;flex:1 1 auto;}.lab-stage-code{font-size:.62rem;}.lab-stage-name{font-size:.85rem;}}
+@media(prefers-reduced-motion:reduce){.hero-tech .hero-profile,.hero-tech .hero-grid>div:first-child,.hero-tech .circuit-signals path,.lab-flow.lab-run .lab-stage,.motion-enter,.cursor{animation:none!important;opacity:1;transform:none;translate:none;}.reading-progress{display:none;}.card,.card:hover,.social-row a,.social-row a:hover,.lab-tab,.btn{transition:none;transform:none;}}
