@@ -36,7 +36,11 @@ document.addEventListener("DOMContentLoaded", function () {
     "short-edit":"Short-form video edit inquiry",
     "youtube-edit":"YouTube video edit inquiry",
     "podcast-edit":"Podcast editing inquiry",
-    "media-production":"Media kit or production support inquiry"
+    "media-production":"Media kit or production support inquiry",
+    "photography":"Photography inquiry",
+    "videography":"Videography inquiry",
+    "event-production":"Event or tech expo production inquiry",
+    "ugc-production":"UGC or technology-product content inquiry"
   };
   var subjectField = document.getElementById("subject");
   var interest = new URLSearchParams(window.location.search).get("interest");
@@ -47,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Prefill only known partner inquiry categories. Never submit automatically.
   var collaboration = document.getElementById("collaboration-type");
   if (collaboration && interest && !collaboration.value) {
-    var validInterests = ["brand","educator","software","govtech","speaking","podcast-guest","podcast-sponsor","affiliate","video-editing","other"];
+    var validInterests = ["brand","educator","software","govtech","speaking","podcast-guest","podcast-sponsor","affiliate","video-editing","photography-videography","event-production","ugc-production","other"];
     if (validInterests.includes(interest)) collaboration.value = interest;
   }
 

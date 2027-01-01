@@ -1151,3 +1151,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 @media(max-width:760px){.pipeline-body{grid-template-columns:1fr;}.pipeline-network svg{max-height:170px;}.pipeline-options button{flex-basis:100px;}}
 @media(max-width:380px){.pipeline-options button{flex-basis:100%;}.pipeline-stages{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.pipeline-running .pipeline-nodes,.pipeline-running .pipeline-chip,.pipeline-running .pipeline-stages li{animation:none!important;}.pipeline-options button,.pipeline-run span,.btn{transition:none!important;transform:none!important;}}
+
+/* Media services: inherit the site's orange/gray card system and responsive grid. */
+#media-services { scroll-margin-top: 92px; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.media-portfolio { margin-top: 1.5rem; }
+.media-portfolio .hero-actions { flex-wrap: wrap; gap: .7rem; }
+@media (max-width: 640px) { .media-portfolio .hero-actions .btn { width: 100%; text-align: center; } }
