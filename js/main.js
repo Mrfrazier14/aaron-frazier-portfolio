@@ -184,6 +184,51 @@ document.addEventListener("DOMContentLoaded", function () {
     requestReading();
   }
 
+
+  // Manual, accessible creator slideshow. No auto-rotation; all panels remain readable without JS.
+  var showcase = document.getElementById("creator-slideshow");
+  if (showcase) {
+    var showSlides = Array.from(showcase.querySelectorAll("[data-slide-index]"));
+    var markers = Array.from(showcase.querySelectorAll("[data-slide-to]"));
+    var nextSlide = document.getElementById("slide-next");
+    var prevSlide = document.getElementById("slide-prev");
+    var slideCount = document.getElementById("slide-count");
+    var slideControls = document.getElementById("spotlight-controls");
+    if (showSlides.length > 1 && markers.length === showSlides.length && nextSlide && prevSlide && slideCount && slideControls) {
+      var activeSlide = 0;
+      function showSlide(index, animate) {
+        activeSlide = ((index % showSlides.length) + showSlides.length) % showSlides.length;
+        showSlides.forEach(function(slide,i) {
+          slide.hidden = i !== activeSlide;
+          slide.classList.remove("slide-arrive");
+          if (i === activeSlide && animate && allowMotion()) {
+            void slide.offsetWidth;
+            slide.classList.add("slide-arrive");
+          }
+        });
+        markers.forEach(function(marker,i){marker.setAttribute("aria-pressed",String(i === activeSlide));});
+        slideCount.textContent = (activeSlide+1) + " / " + showSlides.length;
+      }
+      slideControls.hidden = false;
+      prevSlide.addEventListener("click",function(){showSlide(activeSlide-1,true);});
+      nextSlide.addEventListener("click",function(){showSlide(activeSlide+1,true);});
+      markers.forEach(function(marker,i){marker.addEventListener("click",function(){showSlide(i,true);});});
+      showSlide(0,false);
+    }
+  }
+
+  // A single staggered AI illustration animation when the row enters view.
+  var botFlow = document.querySelector(".bot-flow");
+  if (botFlow && allowMotion() && "IntersectionObserver" in window) {
+    var botObserver = new IntersectionObserver(function(entries) {
+      if (entries.some(function(entry){return entry.isIntersecting;})) {
+        botFlow.classList.add("bot-awake");
+        botObserver.disconnect();
+      }
+    },{threshold:.15});
+    botObserver.observe(botFlow);
+  }
+
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
