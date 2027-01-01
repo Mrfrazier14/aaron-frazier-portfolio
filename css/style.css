@@ -1093,3 +1093,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 .fact-card p{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--border);font-size:.9rem;}
 .fact-card summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px;}
 @media(prefers-reduced-motion:reduce){.bot-flow.bot-awake .bot-flow-card{animation:none!important;}.bot-flow-card,.bot-flow-card:hover,.fact-plus{transition:none;transform:none;}.fact-card[open] .fact-plus{transform:rotate(45deg);}}
+
+/* Full-stack engineering blueprint */
+#fullstack-blueprint{scroll-margin-top:92px;}
+.blueprint-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1rem;align-items:center;background:#292f36;color:#f5f6f8;border-radius:14px;padding:clamp(16px,3vw,28px);margin:0 0 20px;border:1px solid #525b64;box-shadow:var(--shadow);}
+.blueprint-feature .evidence-tag{color:#ffbd90;background:transparent;border-color:#aa7d60;}
+.blueprint-feature h3{color:#fff;font-size:1.3rem;}
+.blueprint-feature p{color:#d5d9df;margin-bottom:0;}
+.blueprint-route{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0;padding:0;}
+.blueprint-route li{display:grid;align-content:center;min-height:54px;text-align:center;min-width:0;border-radius:8px;font:700 .69rem var(--font-mono);color:#ffca9f;background:#363d46;border:1px solid #717780;padding:5px;overflow-wrap:anywhere;}
+.blueprint-filter[hidden],.blueprint-card[hidden]{display:none!important;}
+.blueprint-filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;}
+.blueprint-filter button{border:1px solid #bfc7d0;background:#fff;color:#313943;border-radius:8px;min-height:44px;padding:8px 13px;cursor:pointer;font:650 .85rem var(--font-body);}
+.blueprint-filter button[aria-pressed="true"]{background:#a43c0b;color:#fff;border-color:#a43c0b;}
+.blueprint-filter button:hover{border-color:#a43c0b;}
+.blueprint-filter button:focus-visible{outline:2px solid #a43c0b;outline-offset:3px;}
+.blueprint-filter [role="status"]{font:650 .78rem var(--font-mono);color:var(--muted);margin-left:auto;}
+.blueprint-card{display:flex;flex-direction:column;min-width:0;align-items:flex-start;}
+.blueprint-card .stack-chips{margin:10px 0 14px;}
+.blueprint-card .stack-chips span{font-size:.75rem;}
+.blueprint-card p{margin-bottom:0;}
+.blueprint-tier{font:700 .65rem var(--font-mono);color:#6c4a38;margin-bottom:.55rem;}
+.blueprint-capstone{margin-top:20px;border-left:4px solid var(--accent);}
+@media(max-width:760px){.blueprint-feature{grid-template-columns:1fr;}.blueprint-filter [role="status"]{margin-left:0;}}
+@media(max-width:430px){.blueprint-route{grid-template-columns:repeat(3,minmax(0,1fr));}.blueprint-filter button{flex:1 1 40%;}}
