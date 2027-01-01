@@ -229,6 +229,31 @@ document.addEventListener("DOMContentLoaded", function () {
     botObserver.observe(botFlow);
   }
 
+
+  // Full-stack blueprint category controls; all cards are visible when scripts are off.
+  var blueprintFilters = document.getElementById("blueprint-filters");
+  var blueprintGrid = document.getElementById("blueprint-grid");
+  var blueprintStatus = document.getElementById("blueprint-status");
+  if (blueprintFilters && blueprintGrid && blueprintStatus) {
+    var blueprintButtons = Array.from(blueprintFilters.querySelectorAll("[data-blueprint-filter]"));
+    var blueprintCards = Array.from(blueprintGrid.querySelectorAll("[data-blueprint]"));
+    if (blueprintButtons.length === 4 && blueprintCards.length) {
+      blueprintFilters.hidden = false;
+      function applyBlueprint(key) {
+        if (!["all","core","delivery","advanced"].includes(key)) return;
+        var count = 0;
+        blueprintButtons.forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.blueprintFilter === key));});
+        blueprintCards.forEach(function(card){
+          card.hidden = key !== "all" && card.dataset.blueprint !== key;
+          if (!card.hidden) count++;
+        });
+        blueprintStatus.textContent = count+" of "+blueprintCards.length+" skill areas";
+      }
+      blueprintButtons.forEach(function(button){button.addEventListener("click",function(){applyBlueprint(button.dataset.blueprintFilter);});});
+      applyBlueprint("all");
+    }
+  }
+
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
