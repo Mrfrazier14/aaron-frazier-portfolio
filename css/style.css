@@ -917,3 +917,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 @media(max-width:1180px) { .nav-toggle {display:flex;} .nav-links {position:absolute;top:100%;left:0;right:0;background:var(--bg-alt);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:10px 16px 18px;display:none;max-height:75vh;overflow:auto;} .nav-links.open {display:flex;}}
 @media(max-width:900px) {.skills-preview-grid {grid-template-columns:1fr;}.language-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:660px){.language-grid{grid-template-columns:1fr;}.lang-card{grid-template-columns:48px minmax(0,1fr);gap:.7rem;}.language-glyph{width:48px;height:48px;font-size:.9rem;}.skills-header .hero-actions .btn {width:100%;text-align:center;}}
+
+/* Academic and professional learning milestones */
+#education,#credentials,#education-preview,#ai-specialization {scroll-margin-top:92px;}
+.academic-card,.credential-card {min-width:0;display:flex;flex-direction:column;align-items:flex-start;}
+.academic-card p:last-child,.credential-card p:last-of-type {margin-bottom:.6rem;}
+.academic-school {font-size:.83rem;color:var(--accent-2);font-weight:700;margin-bottom:.35rem;}
+.academic-card h3,.credential-card h3 {font-size:1.1rem;line-height:1.35;}
+.academic-time {font-size:.9rem;font-weight:650;color:var(--text);}
+.credential-state {display:inline-block;padding:.35rem .55rem;border:1px solid #dfbda7;border-radius:4px;background:#fff6ed;color:#96380b;font:700 .68rem var(--font-mono);margin-bottom:.85rem;}
+.credential-card .offer-link {margin-top:auto;}
+@media(max-width:640px){.academic-grid{grid-template-columns:1fr;}}
