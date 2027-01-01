@@ -880,3 +880,40 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 @media(max-width:480px) { .ai-gallery {grid-template-columns:1fr 1fr;gap:.65rem;} .ai-card {padding:.7rem;} .ai-card p {font-size:.82rem;} .ai-card h3 {font-size:.93rem;} .hero .hero-actions .btn{width:100%;text-align:center;} }
 
 #creator-gear { scroll-margin-top:92px; }
+
+/* Evidence-first engineering showcase */
+#skills-preview,#languages,#domains,#evidence,#code-examples,#featured-projects,#project-roadmap {scroll-margin-top:92px;}
+.stack-chips {display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 1rem;}
+.stack-chips span {display:inline-flex; align-items:center; padding:.42rem .65rem; border-radius:.45rem; border:1px solid #dfbda7; background:#fff7f1; color:#96380b;font:600 .82rem var(--font-mono);}
+.skills-preview-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;}
+.evidence-tag {display:inline-block; font:700 .72rem var(--font-mono); letter-spacing:.035em; color:var(--accent-2); background:var(--accent-dim); border:1px solid #e4c0aa; border-radius:4px; padding:.38rem .55rem; margin-bottom:.85rem;}
+.skills-header {background:linear-gradient(135deg,#fff4e9,#f5f6f7 60%,#e9ecef);}
+.skills-header h1 {font-size:clamp(1.9rem,4vw,3rem);}
+.language-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.lang-card {display:grid;grid-template-columns:62px minmax(0,1fr);gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:.8rem;padding:1.1rem;align-items:start;}
+.language-glyph {display:grid;place-items:center;width:62px;height:62px;background:#30363d;color:#ffb37c;border-radius:.8rem;font:700 1.13rem var(--font-mono);}
+.language-status {color:var(--accent-2);font-size:.76rem;font-weight:700;letter-spacing:.01em;}
+.lang-card h3 {margin:.25rem 0 .4rem;font-size:1rem;}
+.lang-card p {font-size:.9rem;margin:.2rem 0;}
+.evidence-result {display:flex;align-items:center;gap:1rem;margin:1rem 0;padding:1rem;background:#fff6ed;border-radius:.6rem;border:1px solid #efc7ae;}
+.evidence-result strong {font:700 2rem var(--font-mono);color:var(--accent);}
+.evidence-result span {color:var(--text);font-weight:600;font-size:.9rem;}
+.evidence-limit {font-size:.87rem;color:var(--muted);margin-top:.9rem;border-left:3px solid #e48a55;padding-left:.7rem;}
+.evidence-card .evidence-limit,.featured-project .evidence-limit {flex-grow:0;}
+.code-card {background:#292d32;color:#e9edf1;overflow:hidden;border-radius:.75rem;border:1px solid #454c55;}
+.code-card-head {padding:.85rem 1rem;display:flex;justify-content:space-between;align-items:center;background:#353b43;font:600 .78rem var(--font-mono);gap:.55rem;}
+.code-card-head span:first-child,.syn-key {color:#ffb37c;}
+.code-card pre {padding:1rem;margin:0;overflow:auto;font:.78rem/1.65 var(--font-mono);white-space:pre;}
+.code-card p {margin:0;padding:1rem;color:#c9d0d6;font-size:.87rem;border-top:1px solid #48515b;}
+.project-filters {display:flex; gap:.6rem;flex-wrap:wrap;margin-bottom:1rem;}
+.project-filters[hidden],.featured-project[hidden] {display:none!important;}
+.filter-btn {border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text);font:600 .85rem var(--font-body);padding:.6rem 1rem;cursor:pointer;}
+.filter-btn[aria-pressed="true"] {background:var(--accent);color:#fff;border-color:var(--accent);}
+.filter-status {font-size:.86rem;min-height:1.4rem;}
+.roadmap-status {color:var(--accent-2);border-color:#e4c0aa;background:#fff6ed;}
+.project-links {flex-wrap:wrap;}
+.navbar {max-width:1330px;}
+@media(min-width:1141px) {.nav-links a {padding:8px 8px;font-size:.82rem;}}
+@media(max-width:1180px) { .nav-toggle {display:flex;} .nav-links {position:absolute;top:100%;left:0;right:0;background:var(--bg-alt);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:10px 16px 18px;display:none;max-height:75vh;overflow:auto;} .nav-links.open {display:flex;}}
+@media(max-width:900px) {.skills-preview-grid {grid-template-columns:1fr;}.language-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:660px){.language-grid{grid-template-columns:1fr;}.lang-card{grid-template-columns:48px minmax(0,1fr);gap:.7rem;}.language-glyph{width:48px;height:48px;font-size:.9rem;}.skills-header .hero-actions .btn {width:100%;text-align:center;}}
