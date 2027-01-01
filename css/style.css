@@ -949,3 +949,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outl
 @media(max-width:1310px){.nav-toggle{display:flex;}.nav-links{position:absolute;top:100%;left:0;right:0;background:var(--bg-alt);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:10px 16px 18px;display:none;max-height:75vh;overflow:auto;}.nav-links.open{display:flex;}}
 @media(max-width:820px){.partner-form-layout,.podcast-feature{grid-template-columns:1fr;}}
 @media(max-width:640px){.partner-hero .hero-actions .btn,.podcast-feature .hero-actions .btn{width:100%;text-align:center;}}
+
+/* Expanded professional network navigation */
+#career-leadership {scroll-margin-top:92px;}
+.career-highlights {margin-bottom:clamp(1.2rem,3vw,2rem);}
+.career-card {min-width:0;}
+@media(max-width:1390px){.nav-toggle{display:flex;}.nav-links{position:absolute;top:100%;left:0;right:0;background:var(--bg-alt);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:10px 16px 18px;display:none;max-height:75vh;overflow:auto;}.nav-links.open{display:flex;}}
