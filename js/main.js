@@ -44,6 +44,27 @@ document.addEventListener("DOMContentLoaded", function () {
     subjectField.value = subjects[interest];
   }
 
+  // Progressive-enhancement filters for the featured, public project cards.
+  var filters = document.getElementById("project-filters");
+  var grid = document.getElementById("feature-grid");
+  var filterStatus = document.getElementById("filter-status");
+  if (filters && grid && filterStatus) {
+    var cards = Array.from(grid.querySelectorAll("[data-categories]"));
+    var buttons = Array.from(filters.querySelectorAll("[data-filter]"));
+    filters.hidden = false;
+    function applyFilter(key) {
+      var visible = 0;
+      buttons.forEach(function(button) { button.setAttribute("aria-pressed", String(button.dataset.filter === key)); });
+      cards.forEach(function(card) {
+        card.hidden = key !== "all" && !card.dataset.categories.split(" ").includes(key);
+        if (!card.hidden) visible += 1;
+      });
+      filterStatus.textContent = visible + " of " + cards.length + " featured projects";
+    }
+    buttons.forEach(function(button) { button.addEventListener("click", function() { applyFilter(button.dataset.filter); }); });
+    applyFilter("all");
+  }
+
   var yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();

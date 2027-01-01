@@ -19,6 +19,7 @@
     <div class="nav-links">
       <a href="index.html">~/home</a>
       <a href="about.html">~/about</a>
+      <a href="skills.html">~/skills</a>
       <a href="projects.html" class="active">~/projects</a>
       <a href="index.html#services">~/services</a>
       <a href="index.html#workshops">~/learn</a>
@@ -33,14 +34,27 @@
 <section class="page-header">
   <div class="container">
     <span class="prompt">ls ./projects</span>
-    <h1>Projects</h1>
-    <p>Production-minded software, cybersecurity, AI, and cloud projects I'm building as I continue growing as a full-stack engineer.</p>
+    <h1>Engineering project portfolio</h1>
+    <p>Public source code, documented test evidence and clearly marked development concepts across software, AI, cybersecurity, GovTech and education.</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="featured-projects">
   <div class="container">
-
+    <div class="section-intro"><span class="prompt">public source / selected work</span><h2>Featured project evidence</h2><p>Browse by discipline. Each project describes its visible implementation and important limitations.</p></div>
+    <div class="project-filters" id="project-filters" hidden role="group" aria-label="Filter featured projects"><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button><button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="filter-btn" type="button" data-filter="swe" aria-pressed="false">Software</button><button class="filter-btn" type="button" data-filter="security" aria-pressed="false">Security</button><button class="filter-btn" type="button" data-filter="govtech" aria-pressed="false">GovTech</button><button class="filter-btn" type="button" data-filter="education" aria-pressed="false">Education</button></div><p id="filter-status" class="filter-status" aria-live="polite"></p>
+    <div class="grid grid-2" id="feature-grid">
+      <article class="card project-card featured-project" data-categories="ai swe security"><span class="evidence-tag">PYTHON · AI INTEGRATION STARTER</span><h3>Gray Fox AI</h3><p>Provider-facing starter with bounded inputs, timeouts, sanitized failure handling and mock-based tests. Standalone study lab explores authorization and scoped retrieval.</p><div class="tag-row"><span class="tag">Python</span><span class="tag">OpenAI API</span><span class="tag">Anthropic API</span><span class="tag">Mock tests</span></div><p class="evidence-limit">Local starter. Live provider access, billing and production integration are unverified.</p><div class="project-links"><a href="https://github.com/Mrfrazier14/divineguard-gray-fox-ai">View repository →</a><a href="https://github.com/Mrfrazier14/divineguard-gray-fox-ai/pull/1">Draft learning lab →</a></div></article>
+      <article class="card project-card featured-project" data-categories="swe education"><span class="evidence-tag">TYPESCRIPT · LEARNING APP</span><h3>Access Granted Academy</h3><p>Learning-platform repository using typed app routes, database modeling, interactive lessons and coding practice. Separate validation lab documents 14 passing tests.</p><div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span></div><p class="evidence-limit">Development project. Payment configuration and complete app build/deployment not verified.</p><div class="project-links"><a href="https://github.com/Mrfrazier14/access-granted-academy">View repository →</a><a href="https://github.com/Mrfrazier14/access-granted-academy/pull/1">Draft validation lab →</a></div></article>
+      <article class="card project-card featured-project" data-categories="swe govtech"><span class="evidence-tag">PYTHON · SQLITE · GOVTECH</span><h3>GovCon Pulse</h3><p>Local evidence-tracking starter for opportunities, status history and human-controlled records with parameterized SQL.</p><div class="tag-row"><span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">CLI</span><span class="tag">Tests</span></div><p class="evidence-limit">No automatic bid submission, official source ingestion or live cloud sync.</p><div class="project-links"><a href="https://github.com/Mrfrazier14/divineguard-govcon-pulse">View repository →</a></div></article>
+      <article class="card project-card featured-project" data-categories="swe security"><span class="evidence-tag">PYTHON · FASTAPI</span><h3>IT Help Desk Routing Prototype</h3><p>Deterministic local API that proposes a support queue, priority and next action for synthetic tickets.</p><div class="tag-row"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">HTTP</span><span class="tag">Unit tests</span></div><p class="evidence-limit">Future work: live AI, Microsoft Graph, Azure and frontend integration.</p><div class="project-links"><a href="https://github.com/Mrfrazier14/ai-it-helpdesk-agent">View repository →</a></div></article>
+    </div>
+    <div class="hero-actions"><a href="skills.html#evidence" class="btn btn-primary">Explore test &amp; skill evidence</a></div>
+  </div>
+</section>
+<section class="section section-alt" id="project-roadmap">
+  <div class="container">
+    <div class="section-intro"><span class="prompt">development roadmap</span><h2>Projects in development</h2><p>These repositories describe ongoing or planned work. Proposed stacks are not claims of completed or deployed software.</p></div>
     <div class="placeholder-note">
       // Honest build status: repositories are linked where they exist. Live demos and architecture links will be added only after they are published.
     </div>
@@ -64,7 +78,7 @@
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
           <a href="https://github.com/Mrfrazier14/divineguard-ai-security-agent" target="_blank" rel="noopener">View Repo &rarr;</a>
-          <span class="tag" style="color: var(--accent-2); background: rgba(0, 230, 195, 0.10); border-color: rgba(0, 230, 195, 0.30);">MVP Built · Expanding</span>
+          <span class="tag" style="color: var(--accent-2); background: rgba(0, 230, 195, 0.10); border-color: rgba(0, 230, 195, 0.30);">In Development · Concept</span>
         </div>
       </div>
 
@@ -73,7 +87,7 @@
           <h3>AI IT Help Desk Agent</h3>
         </div>
         <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-2); margin-bottom: 4px;">AI-Driven IT Support Platform</p>
-        <p>AI-driven IT support and ticket triage platform for Microsoft 365, identity, networking, endpoint troubleshooting, knowledge retrieval, and escalation.</p>
+        <p>Local routing prototype is featured above; the broader AI integrations, knowledge retrieval and escalation workflows remain planned.</p>
         <div class="tag-row">
           <span class="tag">Python</span>
           <span class="tag">FastAPI</span>
@@ -83,7 +97,7 @@
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
           <a href="https://github.com/Mrfrazier14/ai-it-helpdesk-agent" target="_blank" rel="noopener">View Repo &rarr;</a>
-          <span class="tag" style="color: var(--yellow); background: rgba(255, 189, 46, 0.12); border-color: rgba(255, 189, 46, 0.35);">In Development</span>
+          <span class="tag roadmap-status">In Development</span>
         </div>
       </div>
 
@@ -101,7 +115,7 @@
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
           <a href="https://github.com/Mrfrazier14/ai-soc-copilot" target="_blank" rel="noopener">View Repo &rarr;</a>
-          <span class="tag" style="color: var(--yellow); background: rgba(255, 189, 46, 0.12); border-color: rgba(255, 189, 46, 0.35);">In Development</span>
+          <span class="tag roadmap-status">In Development</span>
         </div>
       </div>
 
@@ -121,7 +135,7 @@
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
           <a href="https://github.com/Mrfrazier14/divineguard-client-portal" target="_blank" rel="noopener">View Repo &rarr;</a>
-          <span class="tag" style="color: var(--yellow); background: rgba(255, 189, 46, 0.12); border-color: rgba(255, 189, 46, 0.35);">In Development</span>
+          <span class="tag roadmap-status">In Development</span>
         </div>
       </div>
 
@@ -139,7 +153,7 @@
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
           <a href="https://github.com/Mrfrazier14/vulnerability-management-platform" target="_blank" rel="noopener">View Repo &rarr;</a>
-          <span class="tag" style="color: var(--yellow); background: rgba(255, 189, 46, 0.12); border-color: rgba(255, 189, 46, 0.35);">In Development</span>
+          <span class="tag roadmap-status">In Development</span>
         </div>
       </div>
 
@@ -157,7 +171,7 @@
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
           <a href="https://github.com/Mrfrazier14/azure-devsecops-platform" target="_blank" rel="noopener">View Repo &rarr;</a>
-          <span class="tag" style="color: var(--yellow); background: rgba(255, 189, 46, 0.12); border-color: rgba(255, 189, 46, 0.35);">In Development</span>
+          <span class="tag roadmap-status">In Development</span>
         </div>
       </div>
 
@@ -175,7 +189,7 @@
           <span class="tag">Docker</span>
         </div>
         <div class="project-links" style="align-items:center; flex-wrap:wrap;">
-          <span class="tag" style="color: var(--yellow); background: rgba(255, 189, 46, 0.12); border-color: rgba(255, 189, 46, 0.35);">Planned · Repository Not Published</span>
+          <span class="tag roadmap-status">Planned · Repository Not Published</span>
         </div>
       </div>
 
